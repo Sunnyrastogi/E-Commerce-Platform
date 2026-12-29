@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CatalogProductPublishedEventV1",
+  "type": "object",
+  "required": ["event_id", "event_type", "event_version", "occurred_at", "payload"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": { "const": "catalog.product.active" },
+    "event_version": { "const": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "payload": {
+      "type": "object",
+      "required": ["product_id", "slug", "status"],
+      "properties": {
+        "product_id": { "type": "string", "format": "uuid" },
+        "slug": { "type": "string" },
+        "previous_status": { "type": "string" },
+        "status": { "const": "ACTIVE" },
+        "published_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    }
+  }
+}

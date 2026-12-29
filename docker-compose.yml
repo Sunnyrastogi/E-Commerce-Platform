@@ -1,4 +1,3 @@
-
 services:
 
   # PostgreSQL database
@@ -44,6 +43,20 @@ services:
       - "127.0.0.1:${MAILPIT_SMTP_PORT}:1025"
       - "127.0.0.1:${MAILPIT_UI_PORT}:8025"
 
+  # Local AWS emulator (S3 for presigned media uploads + SQS for domain events)
+  localstack:
+    image: localstack/localstack:latest
+    restart: unless-stopped
+    profiles: ["media", "full"]
+    environment:
+      SERVICES: s3,sqs
+      DEFAULT_REGION: ap-south-1
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - localstack_data:/var/lib/localstack
+
 volumes:
   postgres_data:
   redis_data:
+  localstack_data:

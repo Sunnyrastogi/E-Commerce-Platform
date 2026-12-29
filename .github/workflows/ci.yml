@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - catalog-service
+          - inventory-service
+          - pricing-service
+          - identity-service
+          - customer-service
+          - cart-service
+          - order-service
+          - payment-service
+          - shipping-service
+          - search-service
+          - notification-service
+          - analytics-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        working-directory: services/${{ matrix.service }}
+        run: uv sync --dev
+      - name: Ruff lint
+        working-directory: services/${{ matrix.service }}
+        run: uv run ruff check .
+      - name: Django checks & pytest
+        working-directory: services/${{ matrix.service }}
+        run: |
+          uv run python manage.py check --settings=config.settings_test
+          uv run python manage.py makemigrations --check --dry-run --settings=config.settings_test
+          uv run pytest --ds=config.settings_test
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install
+      - run: pnpm --filter storefront typecheck
+      - run: pnpm --filter admin typecheck
+      - run: pnpm build

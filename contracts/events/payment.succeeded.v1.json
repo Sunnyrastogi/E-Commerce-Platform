@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaymentSucceededEventV1",
+  "type": "object",
+  "required": ["event_id", "event_type", "event_version", "payload"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_type": { "const": "payment.succeeded" },
+    "event_version": { "const": 1 },
+    "payload": {
+      "type": "object",
+      "required": ["order_number", "provider", "provider_reference_id", "amount_minor", "currency"],
+      "properties": {
+        "order_number": { "type": "string" },
+        "provider": { "enum": ["RAZORPAY", "STRIPE"] },
+        "provider_reference_id": { "type": "string" },
+        "amount_minor": { "type": "integer", "minimum": 1 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 }
+      }
+    }
+  }
+}

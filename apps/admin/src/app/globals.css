@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  background-color: #f4f4f2;
+  color: #0e0e10;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-\[\#F4F4F2\] {
+  background-color: #0a0a0c !important;
+  color: #f4f3ef !important;
+}
+
+html.dark header,
+html.dark .bg-white,
+html.dark .bg-\[\#F8F7F4\] {
+  background-color: #141418 !important;
+  color: #f4f3ef !important;
+}
+
+html.dark .bg-neutral-100,
+html.dark .bg-neutral-50 {
+  background-color: #1c1c22 !important;
+}
+
+html.dark .text-neutral-700,
+html.dark .text-neutral-800,
+html.dark .text-\[\#0E0E10\] {
+  color: #eceae4 !important;
+}
+
+html.dark .text-neutral-600,
+html.dark .text-neutral-500 {
+  color: #a1a1aa !important;
+}
+
+html.dark .border-black\/10,
+html.dark .border-black\/15,
+html.dark .border-black\/20,
+html.dark .border-black\/25 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark .divide-black\/10 > :not(:first-child),
+html.dark .divide-black\/5 > :not(:first-child) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1b1b20 !important;
+  color: #f4f3ef !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
